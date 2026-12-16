@@ -21,7 +21,7 @@ button { font: inherit; color: inherit; }
   padding-bottom: env(safe-area-inset-bottom); background: var(--bg);
   background-image: repeating-linear-gradient(0deg, rgba(120,90,55,.035) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(120,90,55,.035) 0 1px, transparent 1px 4px); }
 
-/* Üst bar: ceviz; "Kelime Dünyası" küçük üst yazı, "Basamak N" büyük */
+/* Üst bar: ceviz; oyunun adı ("Nebileyim Ben", 2026-12-16) küçük üst yazı, "Basamak N" büyük */
 .hdr { flex: none; padding-top: env(safe-area-inset-top); color: #f8eedc; border-bottom: 2px solid #39210f; box-shadow: 0 3px 10px rgba(45,24,8,.24);
   background: repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 2px, rgba(0,0,0,.04) 2px 5px), linear-gradient(180deg, #6d472a 0%, #57371e 65%, #4b2e18 100%); }
 .top { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px 2px 16px; }
