@@ -261,14 +261,18 @@
   }
 
   // ---- Telefon klavyesi açılınca: sayfa görünür alana iner, ızgara kayar (kare küçülmez) ----
+  // Android Chrome: index.html'deki interactive-widget=resizes-content ile sayfanın kendisi klavyenin üstüne sığar
+  // (2026-12-16: bu olmadan deneme telefonunda ızgaranın altında 56 px boşluk kalıyordu; Chrome'un alt bandı kadar).
+  // Bunu desteklemeyen tarayıcılarda (Safari) yükseklik elle görünür alana indirilir.
   const vv = window.visualViewport;
   let enYuksek = vv ? vv.height : window.innerHeight;
   function klavyeAcik() { return !!vv && vv.height < enYuksek - 120; }
   function gorunurAlan() {
     if (!vv) return;
     if (vv.height > enYuksek || document.activeElement !== giris) enYuksek = vv.height;   // klavye kapalıyken ölçü tazelenir
-    app.style.height = klavyeAcik() ? vv.height + "px" : "";
-    app.style.transform = klavyeAcik() && vv.offsetTop ? `translateY(${vv.offsetTop}px)` : "";
+    const elle = klavyeAcik() && window.innerHeight > vv.height + 40;    // tarayıcı sayfayı kendisi küçültmediyse
+    app.style.height = elle ? vv.height + "px" : "";
+    app.style.transform = elle && vv.offsetTop ? `translateY(${vv.offsetTop}px)` : "";
     sigdir(); gorunurYap();
   }
   if (vv) { vv.addEventListener("resize", gorunurAlan); vv.addEventListener("scroll", gorunurAlan); }
