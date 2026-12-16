@@ -284,4 +284,7 @@
     coz: () => { for (const k in B.hucre) d = Z.yaz(B, d, k, B.hucre[k].harf); kaydet(); ciz(); sonra(); } };
 
   yukle();
+
+  // İnternetsiz çalışma: yalnız web sunucusundan açılınca (dosyadan açılınca tarayıcı izin vermez)
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
