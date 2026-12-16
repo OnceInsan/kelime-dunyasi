@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4b2e18">
+<title>Kelime Dünyası</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Düzen: docs/mockups/capraz-telefon-v6.html (onay 2026-12-16) -->
+<div class="app" id="app">
+  <div class="hdr">
+    <div class="top">
+      <div class="brand"><span class="kicker">Kelime Dünyası</span><span class="title" id="baslik">Basamak 1</span></div>
+      <div class="actions">
+        <div class="score" id="puan"><div class="coin-ico"></div><span class="num">250</span></div>
+        <button class="ib hint" id="ipucu"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İpucu</button>
+        <button class="ib check" id="kontrol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Kontrol et</button>
+      </div>
+    </div>
+  </div>
+  <div class="strip" id="serit">
+    <button class="bar prev" id="onceki" aria-label="Önceki soru"></button>
+    <div class="sbody"><div class="band" id="yon"></div><div class="qbox" id="soruKutu"><div class="q" id="soru"></div></div></div>
+    <button class="bar next" id="sonraki" aria-label="Sonraki soru"></button>
+    <div class="mtext" id="mesaj"><span class="ico" id="mesajIsaret">i</span><span id="mesajMetin"></span></div>
+  </div>
+  <div class="viewport" id="alan"><div class="board" id="izgara"></div></div>
+</div>
+<div class="dim" id="karart" hidden></div>
+<div class="sheet" id="panel" hidden>
+  <div class="grab"></div>
+  <div class="shead"><span>Sorular</span><button id="kapat">Bulmacaya dön</button></div>
+  <div id="liste"></div>
+</div>
+<!-- Telefonun kendi klavyesini açmak için görünmez yazı alanı -->
+<input id="giris" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Harf yaz">
+<script src="bulmacalar.js"></script>
+<script src="bulmaca.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
